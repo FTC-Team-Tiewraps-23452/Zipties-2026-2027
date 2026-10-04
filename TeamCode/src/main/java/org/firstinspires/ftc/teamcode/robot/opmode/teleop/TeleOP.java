@@ -13,11 +13,30 @@ public class TeleOP extends OpMode {
 
     @Override
     public void init() {
+        telemetry.addData("Status", "Initializing");
 
+        drivetrain  = new Drivetrain(hardwareMap);
+        shooter = new Shooter(hardwareMap);
+        storage = new Storage(hardwareMap);
+        intake = new Intake(hardwareMap);
+
+        telemetry.addData("Status", "Initialized");
     }
 
     @Override
     public void loop() {
+        if ( Math.abs(gamepad1.left_stick_y) > 0.1){
+            drivetrain.setDrivePower(gamepad1.left_stick_y);
+        } else if (Math.abs(gamepad1.right_stick_x) > 0.1) {
+            drivetrain.setRotationPower(gamepad1.right_stick_x, -gamepad1.right_stick_x);
+        } else {
+            drivetrain.setDrivePower(0);
+        }
+        if (gamepad1.right_trigger_pressed = true){
+            shooter.setShooterPower(0.75);
+        }
 
-    }
-}
+        if (gamepad1.left_trigger_pressed = true){
+            intake.setIntakePower(0.2);
+        }
+}}
