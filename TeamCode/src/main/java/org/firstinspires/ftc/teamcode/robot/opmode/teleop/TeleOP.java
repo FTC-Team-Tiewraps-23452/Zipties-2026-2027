@@ -34,9 +34,11 @@ public class TeleOP extends OpMode {
         }
         if (gamepad1.right_trigger_pressed = true){
             shooter.setShooterPower(0.75);
+            storage.setStoragePower(0.8);
         }
 
         if (gamepad1.left_trigger_pressed = true){
             intake.setIntakePower(0.2);
         }
+
 }}
