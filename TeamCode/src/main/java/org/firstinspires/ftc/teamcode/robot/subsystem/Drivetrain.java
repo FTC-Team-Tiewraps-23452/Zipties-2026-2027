@@ -15,8 +15,8 @@ public class Drivetrain {
         leftDrive = hardwareMap.get(DcMotor.class, "LeftMotor");
         rightDrive = hardwareMap.get(DcMotor.class, "RightMotor");
 
-        leftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
-        rightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
+        leftDrive.setDirection(DcMotorSimple.Direction.FORWARD);
+        rightDrive.setDirection(DcMotorSimple.Direction.REVERSE);
 
         leftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         rightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
