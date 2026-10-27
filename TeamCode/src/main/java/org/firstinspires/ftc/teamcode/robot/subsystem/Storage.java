@@ -1,16 +1,17 @@
 package org.firstinspires.ftc.teamcode.robot.subsystem;
 
-import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Storage {
 
-    private final CRServo ServoTop;
+    private final DcMotor MotorStorage;
     public Storage (HardwareMap hardwareMap){
-        ServoTop = hardwareMap.get(CRServo.class, "StorageServo");
-        ServoTop.setDirection(CRServo.Direction.FORWARD);
+        MotorStorage = hardwareMap.get(DcMotor.class, "StorageMotor");
+        MotorStorage.setDirection(DcMotor.Direction.FORWARD);
+        MotorStorage.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
     }
     public void setStoragePower (double power){
-        ServoTop.setPower(power);
+        MotorStorage.setPower(power);
     }
 }
