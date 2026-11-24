@@ -12,7 +12,7 @@ public class Intake {
 
     //TODO verlaag intake snelheid
     public void intake () {
-        intakeMotor.setPower(1);
+        intakeMotor.setPower(0.5);
     }
 
     public void stop () {

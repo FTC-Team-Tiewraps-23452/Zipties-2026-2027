@@ -11,17 +11,16 @@ public class Drivetrain {
         leftDrive = hardwareMap.get(DcMotor.class, "TankLeft");
         rightDrive = hardwareMap.get(DcMotor.class, "TankRight");
 
-        leftDrive.setDirection(DcMotorSimple.Direction.FORWARD);
-        rightDrive.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
+        rightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
 
         leftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
     public void drive (double leftY, double rightX) {
-        //TODO verander wat de voorkant is
-        double leftPower = leftY + rightX;
-        double rightPower = leftY - rightX;
+        double leftPower = leftY - rightX;
+        double rightPower = leftY + rightX;
 
         leftDrive.setPower(leftPower);
         rightDrive.setPower(rightPower);
