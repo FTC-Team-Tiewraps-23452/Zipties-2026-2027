@@ -6,52 +6,51 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.robot.subsystem.*;
 @TeleOp(name = "main TeleOP", group = "TeleOp")
 public class TeleOP extends OpMode {
-    //Drivetrain drivetrain;
+    Drivetrain drivetrain;
     Shooter shooter;
     Storage storage;
     Intake intake;
+    PollenServo pollenServo;
 
     @Override
     public void init() {
-        telemetry.addData("Status", "Initializing");
-
-        //drivetrain  = new Drivetrain(hardwareMap);
-        shooter = new Shooter(hardwareMap);
-        storage = new Storage(hardwareMap);
+        drivetrain = new Drivetrain(hardwareMap);
         intake = new Intake(hardwareMap);
-
-        telemetry.addData("Status", "Initialized");
+        shooter = new Shooter(hardwareMap);
+        storage =  new Storage(hardwareMap);
+        pollenServo = new PollenServo(hardwareMap);
     }
 
     @Override
     public void loop() {
-      // if ( Math.abs(gamepad1.left_stick_y) > 0.1){
-       //     drivetrain.setDrivePower(gamepad1.left_stick_y);
-       // } else if (Math.abs(gamepad1.right_stick_x) > 0.1) {
-       //     drivetrain.setRotationPower((-gamepad1.right_stick_x*0.7), (gamepad1.right_stick_x*0.7));
-      //  } else {
-       //     drivetrain.setDrivePower(0);
-       //
-        // }
-        if (gamepad1.right_trigger > 0.1 ){
-            shooter.setShooterPower(0.55);
-            }
-        else {
-            shooter.setShooterPower(0);
+        //TODO controls veranderen
+        drivetrain.drive(gamepad1.left_stick_y, gamepad1.right_stick_x);
+
+        if (gamepad1.left_trigger > 0.1) {
+            intake.intake();
+        } else {
+            intake.stop();
         }
 
-        if (gamepad1.left_bumper){
-            storage.setStoragePower(0.7);
-        }
-        else {
-            storage.setStoragePower(0);
-        }
-
-        if (gamepad1.left_trigger == 1){
-            intake.setIntakePower(0.7);
-        }
-        else {
-            intake.setIntakePower(0);
+        if (gamepad1.right_trigger > 0.1) {
+            shooter.shoot();
+        } else {
+            shooter.stop();
         }
 
-}}
+        //TODO marge groter maken
+        if (shooter.getVelocity() >= 1140 && shooter.getVelocity() <= 1180) {
+            storage.storage();
+        } else {
+            storage.stop();
+        }
+
+        if (gamepad1.left_bumper) {
+            pollenServo.down();
+        }
+
+        if (gamepad1.right_bumper) {
+            pollenServo.up();
+        }
+    }
+}

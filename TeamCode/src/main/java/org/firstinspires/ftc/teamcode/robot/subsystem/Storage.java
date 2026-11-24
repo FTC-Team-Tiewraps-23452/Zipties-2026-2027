@@ -4,14 +4,18 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Storage {
+    private DcMotor storageMotor;
+    public Storage(HardwareMap hardwareMap) {
+        storageMotor = hardwareMap.get(DcMotor.class, "StorageMotor");
 
-    private final DcMotor MotorStorage;
-    public Storage (HardwareMap hardwareMap){
-        MotorStorage = hardwareMap.get(DcMotor.class, "StorageMotor");
-        MotorStorage.setDirection(DcMotor.Direction.FORWARD);
-        MotorStorage.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        storageMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
-    public void setStoragePower (double power){
-        MotorStorage.setPower(power);
+
+    public void storage () {
+        storageMotor.setPower(1);
+    }
+
+    public void stop () {
+        storageMotor.setPower(0);
     }
 }

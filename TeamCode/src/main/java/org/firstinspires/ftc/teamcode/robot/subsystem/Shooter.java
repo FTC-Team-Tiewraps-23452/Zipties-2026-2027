@@ -1,17 +1,24 @@
 package org.firstinspires.ftc.teamcode.robot.subsystem;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Shooter {
-
-    private final DcMotor Shooterdrive;
+    private DcMotorEx shooterMotor;
     public Shooter (HardwareMap hardwareMap) {
-    Shooterdrive = hardwareMap.get(DcMotor.class, "ShooterMotor");
-    Shooterdrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-    Shooterdrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooterMotor = hardwareMap.get(DcMotorEx.class, "ShooterMotor");
     }
-    public void setShooterPower(double shooterpower){
-        Shooterdrive.setPower(shooterpower);
+
+    public void shoot () {
+        shooterMotor.setVelocity(1160);
+    }
+
+    public void stop () {
+        shooterMotor.setVelocity(0);
+    }
+
+    public double getVelocity () {
+        return shooterMotor.getVelocity();
     }
 }
