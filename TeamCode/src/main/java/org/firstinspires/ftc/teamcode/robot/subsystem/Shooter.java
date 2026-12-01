@@ -11,7 +11,7 @@ public class Shooter {
     }
 
     public void shoot () {
-        shooterMotor.setVelocity(1160);
+        shooterMotor.setVelocity(1300);
     }
 
     public void stop () {

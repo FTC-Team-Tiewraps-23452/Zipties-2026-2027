@@ -27,9 +27,12 @@ public class Auto extends LinearOpMode {
 
         waitForStart();
         runtime.reset();
-
-        drivetrain.drive(0.4, 0.4);
+        drivetrain.drive(0.4, 0);
         sleep(300);
         drivetrain.drive(0, 0);
+        shooter.shoot();
+        sleep(6000);
+
     }
 }
+
