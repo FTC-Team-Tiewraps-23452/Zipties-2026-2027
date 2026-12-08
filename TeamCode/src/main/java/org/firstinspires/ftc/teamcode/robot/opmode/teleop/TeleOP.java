@@ -26,7 +26,6 @@ public class TeleOP extends OpMode {
         double liveVelocityTicksPerSec = shooter.getVelocity();
         telemetry.addData("Velocity (ticks/s)", liveVelocityTicksPerSec);
         telemetry.update();
-        //TODO controls veranderen
         drivetrain.drive(gamepad1.left_stick_y, gamepad1.right_stick_x);
 
         if (gamepad1.left_trigger > 0.1) {
@@ -41,7 +40,7 @@ public class TeleOP extends OpMode {
             shooter.stop();
         }
 
-        //TODO marge groter maken
+
         if (shooter.getVelocity() >= 1280 && shooter.getVelocity() <= 1320) {
             storage.storage();
         } else {
