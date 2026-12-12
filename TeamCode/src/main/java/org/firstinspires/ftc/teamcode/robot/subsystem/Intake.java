@@ -18,4 +18,7 @@ public class Intake {
     public void stop () {
         intakeMotor.setPower(0);
     }
+    public void outtake () {
+        intakeMotor.setPower(-0.5);
+    }
 }

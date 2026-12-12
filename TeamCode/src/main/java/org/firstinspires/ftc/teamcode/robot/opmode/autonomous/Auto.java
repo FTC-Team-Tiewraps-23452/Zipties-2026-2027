@@ -39,7 +39,7 @@ public class Auto extends LinearOpMode {
         while((System.nanoTime() - startTime) < 7e9){
             telemetry.addData("Shooter velocity (tps)", shooter.getVelocity());
             telemetry.update();
-        if (shooter.getVelocity() >= 1280 && shooter.getVelocity() <= 1320) {
+        if (shooter.getVelocity() >= 1180 && shooter.getVelocity() <= 1220) {
             storage.storage();
             intake.intake();
         } else {
@@ -50,7 +50,7 @@ public class Auto extends LinearOpMode {
         shooter.stop();
         //TODO: Deze waardes moeten getuned worden op een echt veld
         drivetrain.drive(0.4, 0);
-        sleep(4000);
+        sleep(4500);
         drivetrain.drive(0, -0.4);
         sleep(600);
         drivetrain.drive(0.4, 0);

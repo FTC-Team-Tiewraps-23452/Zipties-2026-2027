@@ -26,10 +26,12 @@ public class TeleOP extends OpMode {
         double liveVelocityTicksPerSec = shooter.getVelocity();
         telemetry.addData("Velocity (ticks/s)", liveVelocityTicksPerSec);
         telemetry.update();
-        drivetrain.drive(gamepad1.left_stick_y, gamepad1.right_stick_x);
+        drivetrain.drive(gamepad1.left_stick_y * 0.9, gamepad1.right_stick_x * 0.9);
 
         if (gamepad1.left_trigger > 0.1) {
             intake.intake();
+        } else if (gamepad1.a) {
+                intake.outtake();
         } else {
             intake.stop();
         }
