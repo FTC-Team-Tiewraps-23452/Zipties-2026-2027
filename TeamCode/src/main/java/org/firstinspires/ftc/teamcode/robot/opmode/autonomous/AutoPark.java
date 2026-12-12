@@ -35,8 +35,12 @@ public class AutoPark extends LinearOpMode {
         waitForStart();
         runtime.reset();
 
-        drivetrain.drive(0.4, 0.4);
-        sleep(300);
+        drivetrain.drive(0.4, 0);
+        sleep(200);
+        drivetrain.drive(0, -0.4);
+        sleep(600);
+        drivetrain.drive(0.43, 0);
+        sleep(1000);
         drivetrain.drive(0, 0);
     }
 }

@@ -53,7 +53,7 @@ public class Auto extends LinearOpMode {
         sleep(4500);
         drivetrain.drive(0, -0.4);
         sleep(600);
-        drivetrain.drive(0.4, 0);
+        drivetrain.drive(0.43, 0);
         sleep(1500);
         drivetrain.drive(0, 0);
     }
